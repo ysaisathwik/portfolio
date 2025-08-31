@@ -1,5 +1,5 @@
 import React from "react";
-import projects from "./project";   // ✅ correct path
+import projects from "./project";   
 import ProjectCard from "./ProjectCard";
 
 function Projects() {

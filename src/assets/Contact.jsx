@@ -3,7 +3,6 @@ import emailjs from 'emailjs-com';
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 
-// Icons
 import { MdEmail, MdPhone } from 'react-icons/md';
 import { FaLinkedin } from 'react-icons/fa';
 import { AiOutlineUser, AiOutlineMail } from 'react-icons/ai';
@@ -17,10 +16,10 @@ function Contact() {
 
     emailjs
       .sendForm(
-        'service_lryy2zh',   // ✅ Your Gmail Service ID
-        'template_r2sqtfd',  // ✅ Your Template ID
+        'service_lryy2zh',   
+        'template_r2sqtfd',  
         form.current,
-        '7QeA7TielQXFtp1L9'  // ✅ Your Public Key
+        '7QeA7TielQXFtp1L9' 
       )
       .then(
         () => {
@@ -46,7 +45,6 @@ function Contact() {
     <section id="contact" className="my-5 fade-up">
       <h3 className="mb-4 text-start">Contact</h3>
       <div className="row g-4">
-        {/* Contact Info Card */}
         <div className="col-md-5">
           <div className="card card-dark p-4 card-hover">
             <h5 className="mb-3">Get in Touch</h5>
@@ -81,7 +79,6 @@ function Contact() {
           </div>
         </div>
 
-        {/* Contact Form */}
         <div className="col-md-7">
           <form
             ref={form}
@@ -130,7 +127,6 @@ function Contact() {
         </div>
       </div>
 
-      {/* Toast container */}
       <ToastContainer />
     </section>
   );
