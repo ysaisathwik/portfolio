@@ -1,0 +1,120 @@
+:root {
+  --accent: #0d6efd; /* Bootstrap primary */
+  --bg: #0f1724;     /* deep background */
+  --card: #0b1220;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  background: linear-gradient(180deg,#071025 0%, #0f1724 100%);
+  color: #e6eef8;
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+}
+
+.container {
+  max-width: 1100px;
+}
+
+/* NAVBAR */
+.navbar-custom {
+  backdrop-filter: blur(6px);
+  background: rgba(255,255,255,0.03);
+  border-bottom: 1px solid rgba(255,255,255,0.03);
+}
+.navbar-brand {
+  font-weight: 700;
+  letter-spacing: 0.6px;
+}
+
+/* HERO */
+.hero {
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 6rem 1rem;
+}
+.hero .name {
+  font-size: 2.4rem;
+}
+.hero .title {
+  font-size: 1.2rem;
+  opacity: 0.9;
+}
+.underline {
+  height: 4px;
+  background: linear-gradient(90deg,var(--accent),#6f42c1);
+  width: 110px;
+  margin: 18px auto;
+  border-radius: 12px;
+}
+
+/* CARDS */
+.card-dark {
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border: 1px solid rgba(255,255,255,0.03);
+  color: inherit;
+}
+.card-hover {
+  transition: transform .35s ease, box-shadow .35s ease;
+}
+.card-hover:hover {
+  transform: translateY(-8px) scale(1.01);
+  box-shadow: 0 12px 30px rgba(13,110,253,0.15);
+}
+
+/* Animated entry */
+.fade-up {
+  opacity: 0;
+  transform: translateY(18px);
+  animation: fadeUp .7s forwards;
+}
+@keyframes fadeUp {
+  to { opacity: 1; transform: none }
+}
+
+/* Hover glow for links */
+a.glow-link {
+  position: relative;
+  display: inline-block;
+}
+a.glow-link:after {
+  content:'';
+  position: absolute;
+  left:0; right:0; bottom:-6px;
+  height:6px; border-radius:6px;
+  opacity:0;
+  transform: translateY(6px);
+  transition: all .3s;
+}
+a.glow-link:hover:after {
+  opacity:1;
+  transform:none;
+  background:linear-gradient(90deg,var(--accent),#6f42c1);
+}
+
+/* PROJECTS */
+.project-card {
+  min-height: 220px;
+}
+
+/* Responsive tweaks */
+@media (max-width:768px) {
+  .hero {
+    padding: 4rem 1rem;
+  }
+  .hero .name {
+    font-size: 1.8rem;
+  }
+}
+.skill-icon {
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+.skill-icon:hover {
+  transform: scale(1.2);
+  filter: drop-shadow(0 0 6px var(--accent));
+}
