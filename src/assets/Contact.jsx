@@ -3,10 +3,60 @@ import emailjs from 'emailjs-com';
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 
-import { MdEmail, MdPhone } from 'react-icons/md';
-import { FaLinkedin } from 'react-icons/fa';
+import { SiGmail, SiLinkedin, SiGithub, SiLeetcode, SiHackerrank } from 'react-icons/si';
+import { FaPhoneAlt, FaPaperPlane } from 'react-icons/fa';
 import { AiOutlineUser, AiOutlineMail } from 'react-icons/ai';
 import { BiMessageDetail } from 'react-icons/bi';
+import profile from './profile';
+
+const channels = [
+  {
+    icon: <SiGmail />,
+    brand: 'gmail',
+    label: 'Email',
+    value: profile.email,
+    href: `mailto:${profile.email}`
+  },
+  {
+    icon: <FaPhoneAlt />,
+    brand: 'phone',
+    label: 'Phone',
+    value: profile.phone,
+    href: `tel:${profile.phone.replace(/\s/g, '')}`
+  },
+  {
+    icon: <SiLinkedin />,
+    brand: 'linkedin',
+    label: 'LinkedIn',
+    value: 'Y. Sai Sathwik Reddy',
+    href: profile.links.linkedin,
+    external: true
+  },
+  {
+    icon: <SiGithub />,
+    brand: 'github',
+    label: 'GitHub',
+    value: 'ysaisathwik',
+    href: profile.links.github,
+    external: true
+  },
+  {
+    icon: <SiLeetcode />,
+    brand: 'leetcode',
+    label: 'LeetCode',
+    value: 'ysaisathwik',
+    href: profile.links.leetcode,
+    external: true
+  },
+  {
+    icon: <SiHackerrank />,
+    brand: 'hackerrank',
+    label: 'HackerRank',
+    value: '121103ysaisathwik',
+    href: profile.links.hackerrank,
+    external: true
+  }
+];
 
 function Contact() {
   const form = useRef();
@@ -16,10 +66,10 @@ function Contact() {
 
     emailjs
       .sendForm(
-        'service_lryy2zh',   
-        'template_r2sqtfd',  
+        'service_lryy2zh',
+        'template_r2sqtfd',
         form.current,
-        '7QeA7TielQXFtp1L9' 
+        '7QeA7TielQXFtp1L9'
       )
       .then(
         () => {
@@ -43,47 +93,41 @@ function Contact() {
 
   return (
     <section id="contact" className="my-5 fade-up">
-      <h3 className="mb-4 text-start">Contact</h3>
+      <h3>Contact</h3>
       <div className="row g-4">
-        <div className="col-md-5">
-          <div className="card card-dark p-4 card-hover">
-            <h5 className="mb-3">Get in Touch</h5>
+        <div className="col-lg-5">
+          <div className="card card-dark p-4 card-hover h-100">
+            <h5 className="mb-2">Get in Touch</h5>
             <p className="small text-muted">
-              I’m currently open to opportunities and collaborations. Let’s connect!
+              I’m currently open to SDE internships, full-time roles and collaborations.
+              Let’s connect!
             </p>
-            <ul className="list-unstyled mt-3">
-              <li className="mb-3 d-flex align-items-center">
-                <MdEmail className="me-2 text-primary" size={22} />
-                <a className="glow-link" href="mailto:121103ysaisathwik@gmail.com">
-                  121103ysaisathwik@gmail.com
-                </a>
-              </li>
-              <li className="mb-3 d-flex align-items-center">
-                <MdPhone className="me-2 text-success" size={22} />
-                <a className="glow-link" href="tel:+918977336414">
-                  +91 8977336414
-                </a>
-              </li>
-              <li className="mb-3 d-flex align-items-center">
-                <FaLinkedin className="me-2 text-info" size={22} />
-                <a
-                  className="glow-link"
-                  href="https://www.linkedin.com/in/y-sai-sathwik-reddy-4b8218280/"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  Sathwik on LinkedIn
-                </a>
-              </li>
+
+            <ul className="list-unstyled contact-list mt-3 mb-0">
+              {channels.map((c) => (
+                <li key={c.label}>
+                  <a
+                    className="contact-row"
+                    href={c.href}
+                    {...(c.external ? { target: '_blank', rel: 'noreferrer' } : {})}
+                  >
+                    <span className={`contact-icon brand-${c.brand}`}>{c.icon}</span>
+                    <span className="contact-text">
+                      <span className="contact-label">{c.label}</span>
+                      <span className="contact-value">{c.value}</span>
+                    </span>
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
         </div>
 
-        <div className="col-md-7">
+        <div className="col-lg-7">
           <form
             ref={form}
             onSubmit={sendEmail}
-            className="card card-dark p-4 card-hover"
+            className="card card-dark p-4 card-hover h-100"
           >
             <h5 className="mb-3">Send a Message</h5>
 
@@ -114,14 +158,15 @@ function Contact() {
               <textarea
                 name="message"
                 className="form-control"
-                rows="4"
+                rows="5"
                 placeholder="Write a message..."
                 required
               ></textarea>
             </div>
 
             <button type="submit" className="btn btn-primary w-100">
-              📩 Send Message
+              <FaPaperPlane className="me-2" />
+              Send Message
             </button>
           </form>
         </div>

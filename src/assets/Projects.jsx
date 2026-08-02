@@ -1,14 +1,14 @@
-import React from "react";
-import projects from "./project";   
-import ProjectCard from "./ProjectCard";
+import React from 'react';
+import projects from './project';
+import ProjectCard from './ProjectCard';
 
 function Projects() {
   return (
     <section id="projects" className="my-5 fade-up">
-      <h3 className="mb-4 text-start">Projects</h3>
+      <h3>Projects</h3>
       <div className="row g-4">
-        {projects.map((project, index) => (
-          <div className="col-md-4" key={index}>
+        {projects.map((project) => (
+          <div className="col-md-6" key={project.title}>
             <ProjectCard {...project} />
           </div>
         ))}
